@@ -11,7 +11,7 @@ export default function BotRightPanel({ info }: { info: YearData["info"] }) {
   const currentInfo = selectedCardId ? info[selectedCardId] : null;
 
   return (
-    <Panel position="bottom-right">
+    <Panel position="bottom-right" className="info-panel">
       {viewPort && <ViewportLogger />}
       {currentInfo && <InfoCard {...currentInfo} />}
     </Panel>

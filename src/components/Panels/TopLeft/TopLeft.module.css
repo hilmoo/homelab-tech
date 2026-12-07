@@ -33,17 +33,60 @@
 }
 
 .title {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
   font-weight: var(--mantine-font-weight-bold);
   font-size: var(--mantine-font-size-lg);
 }
 
-.year {
-  cursor: pointer;
+/* Doubled class outranks the ButtonGroup defaults. */
+.year.year {
+  anchor-name: --year;
+  gap: 0.25rem;
+  padding: 0 0.5rem 0 var(--mantine-spacing-xs);
+  height: 2rem;
+  font-weight: inherit;
+  font-family: inherit;
+}
+
+.menu {
+  position-anchor: --year;
+  position: fixed;
+  inset: auto;
+  top: anchor(bottom);
+  left: anchor(left);
+  margin: 0.25rem 0 0;
   border: 1px solid var(--color-gray-400);
-  border-radius: var(--mantine-radius-sm);
+  border-radius: var(--mantine-radius-md);
   background-color: var(--color-background-100);
-  color: inherit;
-  font: inherit;
+  padding: 0.25rem;
+  min-width: anchor-size(width);
+  color: var(--color-gray-1000);
+}
+
+.menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.item {
+  border-radius: var(--mantine-radius-sm);
+  padding: 0.25rem var(--mantine-spacing-xs);
+  color: var(--color-gray-900);
+  font-size: var(--mantine-font-size-md);
+  text-decoration: none;
+}
+
+.item:hover {
+  background-color: var(--color-gray-200);
+  color: var(--color-gray-1000);
+}
+
+.item[aria-current="page"] {
+  background-color: var(--color-gray-300);
+  color: var(--color-gray-1000);
 }
 
 .vertical-line {

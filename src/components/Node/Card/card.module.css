@@ -56,10 +56,20 @@
   min-height: 0;
 }
 
+/* Sits at the group's top-left corner, above the lines. */
+.badgeLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  pointer-events: auto;
+  user-select: none;
+}
+
 .badgeContainer {
   position: absolute;
   top: -2.75rem;
-  z-index: 10;
+  width: max-content;
   transition: all 200ms ease-in-out;
   border-radius: 0.5rem;
   background-color: var(--bg-color);

@@ -17,6 +17,37 @@ body,
   outline-offset: -2px;
 }
 
+/* React Flow attribution, restyled to match the panels. Kept visible and linked. */
+.react-flow .react-flow__attribution {
+  margin: 15px;
+  border: 1px solid var(--color-gray-400);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--color-background-100);
+  transition: all 0.2s;
+  font-size: var(--mantine-font-size-xs);
+}
+
+.react-flow .react-flow__attribution:hover {
+  border-color: var(--color-gray-500);
+  background-color: var(--color-gray-200);
+}
+
+.react-flow .react-flow__attribution a {
+  display: block;
+  border-radius: inherit;
+  padding: 0.25rem var(--mantine-spacing-xs);
+  color: var(--color-gray-900);
+}
+
+.react-flow .react-flow__attribution:hover a {
+  color: var(--color-gray-1000);
+}
+
+/* Sit above the attribution instead of covering it. */
+.react-flow .info-panel {
+  margin-bottom: 3.5rem;
+}
+
 :root {
   --mantine-scale: 1;
   --mantine-line-height: 1.55;

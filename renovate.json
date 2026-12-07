@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "schedule": ["before 6am on monday"],
+  "timezone": "Asia/Jakarta",
+  "minimumReleaseAge": "3 days",
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "One weekly PR for minor and patch updates, merged once CI passes",
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "minor and patch",
+      "automerge": true
+    },
+    {
+      "description": "Minor releases of 0.x packages can break, so review them by hand",
+      "matchCurrentVersion": "/^[~^]?0[.]/",
+      "matchUpdateTypes": ["minor"],
+      "groupName": "0.x minor",
+      "automerge": false
+    },
+    {
+      "description": "Stay on Node 24",
+      "matchDepNames": ["node", "@types/node"],
+      "allowedVersions": "<25"
+    }
+  ]
+}

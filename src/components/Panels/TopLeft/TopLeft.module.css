@@ -1,0 +1,58 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  border: 1px solid var(--color-gray-400);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--color-background-100);
+  padding: var(--mantine-spacing-xs);
+  color: var(--color-gray-1000);
+  font-size: var(--mantine-font-size-md);
+}
+
+.logo {
+  width: 2em;
+  height: 2em;
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.logo path {
+  animation: draw-line 3s ease-out infinite;
+  stroke: #fff;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+
+[data-color-scheme="light"] .logo path {
+  stroke: #000;
+}
+
+.title {
+  font-weight: var(--mantine-font-weight-bold);
+  font-size: var(--mantine-font-size-lg);
+}
+
+.year {
+  cursor: pointer;
+  border: 1px solid var(--color-gray-400);
+  border-radius: var(--mantine-radius-sm);
+  background-color: var(--color-background-100);
+  color: inherit;
+  font: inherit;
+}
+
+.vertical-line {
+  border-left: 1px solid var(--color-gray-400);
+  height: 2em;
+}
+
+.git {
+  width: 1.75em;
+  height: 1.75em;
+  color: var(--color-gray-1000);
+}

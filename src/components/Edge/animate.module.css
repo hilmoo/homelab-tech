@@ -1,0 +1,7 @@
+.elipse {
+  fill: var(--border-color-active);
+}
+
+.stroke {
+  stroke: var(--border-color) !important;
+}

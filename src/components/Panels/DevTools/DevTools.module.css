@@ -1,0 +1,8 @@
+.panel {
+  color: var(--color-gray-1000);
+}
+
+.nodeInspector {
+  color: var(--color-gray-1000);
+  font-size: 8px;
+}

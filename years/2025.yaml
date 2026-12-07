@@ -1,0 +1,525 @@
+# yaml-language-server: $schema=./year.schema.json
+#
+# nodes: the diagram. A node with `nodes` inside it is a group (box) and needs `size`.
+#        Draw a line with `connects`; `to` is the target's path, e.g. vps.caddy.
+# info:  the cards shown when a node is clicked. Several nodes can share one entry.
+
+nodes:
+  external:
+    name: External Services
+    icon: mdi:cloud
+    color: green
+    position: [80, -500]
+    size: [600, 340]
+    info: external-services
+    nodes:
+      grafana:
+        name: Grafana
+        icon: grafana
+        color: amber
+        position: [250, 200]
+        info: grafana
+      cfpages:
+        name: Pages
+        icon: cloudflare
+        color: amber
+        position: [60, 200]
+        info: cloudflare-pages
+      onedrive:
+        name: OneDrive
+        icon: microsoft-onedrive
+        color: amber
+        position: [60, 45]
+        info: onedrive
+      github:
+        name: GitHub
+        icon: github
+        color: amber
+        position: [250, 45]
+        info: github
+      discord:
+        name: Discord
+        icon: discord
+        color: amber
+        position: [440, 45]
+        info: discord
+      bitwarden-secrets:
+        name: BWS
+        icon: bitwarden
+        color: amber
+        position: [440, 200]
+        info: bws
+  internet:
+    name: Internet
+    icon: mdi:internet
+    color: blue
+    position: [0, -100]
+    info: internet
+    connects:
+      - { to: vps.caddy, from: left, into: left }
+      - { to: bare-metal.vm-1.cftunnel, from: right, into: top }
+  vpn:
+    name: VPN
+    icon: carbon:vpn-connection
+    color: blue
+    position: [0, 0]
+    info: vpn
+    connects:
+      - { to: vps.tailscale, from: left, into: top }
+      - { to: vps.tailscale-adguard, from: left, into: top }
+      - { to: bare-metal.vm-1.tailscale, from: bottom, into: left }
+      - { to: bare-metal.vm-2.tailscale, from: right, into: top }
+  vps:
+    name: VPS Server
+    icon: biznet-giocloud-logo
+    iconBackground: white
+    color: green
+    position: [-580, 180]
+    size: [600, 510]
+    info: vps
+    nodes:
+      caddy:
+        name: Caddy
+        icon: caddy
+        color: red
+        position: [250, 200]
+        info: caddy
+        connects:
+          - { to: vps.vaultwarden, from: bottom, into: left }
+          - { to: vps.gatus, from: top, into: bottom }
+          - { to: bare-metal.vm-2.outline, from: bottom, into: bottom }
+          - { to: bare-metal.vm-2.keycloak, from: bottom, into: bottom }
+          - { to: bare-metal.vm-2.ceph, from: bottom, into: bottom }
+          - { to: bare-metal.vm-2.forgejo, from: bottom, into: bottom }
+          - { to: vps.adguard, from: left, into: right }
+      tailscale:
+        name: Tailscale
+        icon: tailscale
+        color: red
+        position: [440, 45]
+        info: tailscale
+        connects:
+          - { to: vpn, from: top, into: left }
+          - { to: vps.caddy, from: left, into: right }
+      k3s:
+        name: K3s
+        icon: rancher-k3s
+        color: pink
+        position: [440, 200]
+        info: k3s
+        connects:
+          - { to: vps.tailscale, from: top, into: bottom }
+      vaultwarden:
+        name: Vaultwarden
+        icon: vaultwarden
+        color: amber
+        position: [440, 355]
+        info: vaultwarden
+      gatus:
+        name: Gatus
+        icon: gatus
+        color: amber
+        position: [250, 45]
+        info: gatus
+      opentelemetry:
+        name: OTEL
+        icon: opentelemetry
+        color: gray
+        position: [60, 355]
+        info: opentelemetry
+      tailscale-adguard:
+        name: Tailscale
+        icon: tailscale
+        color: red
+        position: [60, 45]
+        info: tailscale
+        connects:
+          - { to: vpn, from: top, into: left }
+      adguard:
+        name: AdGuard
+        icon: adguard-home
+        color: purple
+        position: [60, 200]
+        info: adguard
+        connects:
+          - { to: vps.tailscale-adguard, from: top, into: bottom, color: red }
+  bare-metal:
+    name: Bare Metal Server
+    icon: thinkcentre
+    iconBackground: white
+    color: teal
+    position: [80, 180]
+    size: [920, 1020]
+    info: bare-metal
+    nodes:
+      vm-1:
+        name: QEMU/KVM 1
+        icon: proxmox
+        iconBackground: white
+        color: green
+        position: [60, 60]
+        size: [600, 490]
+        info: vm-1
+        nodes:
+          tailscale:
+            name: Tailscale
+            icon: tailscale
+            color: red
+            position: [60, 45]
+            info: tailscale
+            connects:
+              - { to: vpn, from: left, into: bottom }
+              - { to: bare-metal.vm-1.caddy, from: right, into: left }
+          k3s:
+            name: K3s
+            icon: rancher-k3s
+            color: pink
+            position: [250, 45]
+            info: k3s
+            connects:
+              - { to: bare-metal.vm-1.tailscale, from: left, into: right }
+          caddy:
+            name: Caddy
+            icon: caddy
+            color: red
+            position: [250, 355]
+            info: caddy
+            connects:
+              - { to: bare-metal.vm-1.dozzle, from: top, into: bottom }
+              - { to: bare-metal.vm-2.ceph, from: bottom, into: top }
+              - { to: bare-metal.vm-2.forgejo, from: bottom, into: top }
+          cftunnel:
+            name: Tunnel
+            icon: cloudflare
+            color: red
+            position: [440, 45]
+            info: cf-tunnel
+            connects:
+              - { to: bare-metal.vm-2.university, from: bottom, into: top }
+          dozzle:
+            name: Dozzle
+            icon: dozzle
+            color: amber
+            position: [250, 200]
+            info: dozzle
+          cert-manager:
+            name: CertMgr
+            icon: cert-manager
+            color: gray
+            position: [60, 200]
+            info: cert
+          external-secrets:
+            name: ESO
+            icon: eso
+            color: gray
+            position: [60, 355]
+            info: eso
+      vm-2:
+        name: QEMU/KVM 2
+        icon: proxmox
+        iconBackground: white
+        color: green
+        position: [60, 620]
+        size: [800, 340]
+        info: vm-2
+        nodes:
+          tailscale:
+            name: Tailscale
+            icon: tailscale
+            color: red
+            position: [630, 45]
+            info: tailscale
+            connects:
+              - { to: vpn, from: top, into: right }
+          k3s:
+            name: K3s
+            icon: rancher-k3s
+            color: pink
+            position: [440, 200]
+            info: k3s
+            connects:
+              - { to: bare-metal.vm-2.tailscale, from: top, into: bottom }
+          university:
+            name: University
+            icon: mdi:university-outline
+            color: amber
+            position: [440, 45]
+            info: university
+          outline:
+            name: Outline
+            icon: outline
+            color: amber
+            position: [60, 200]
+            info: outline
+          keycloak:
+            name: Keycloak
+            icon: keycloak
+            color: amber
+            position: [250, 200]
+            info: keycloak
+          ceph:
+            name: Ceph
+            icon: ceph
+            color: amber
+            position: [250, 45]
+            info: ceph
+          forgejo:
+            name: Forgejo
+            icon: forgejo
+            color: amber
+            position: [60, 45]
+            info: forgejo
+info:
+  internet:
+    title: Internet
+    description: You are here 🧍‍♂️
+  vpn:
+    title: VPN Server
+    description: WireGuard-based mesh VPN via Tailscale
+    story: I chose Tailscale because their free plan was more than enough for my home lab needs
+    details:
+      Protocol: WireGuard
+      Provider: Tailscale
+      Type: Mesh VPN
+    website: https://tailscale.com/
+  external-services:
+    title: External Services
+    description: Services hosted outside my home lab environment
+    story: I hosted some services externally to improve availability, as my home lab lacked 100% redundancy
+  onedrive:
+    title: Microsoft OneDrive
+    description: Cloud storage service from Microsoft
+    story: I used this to back up data via [restic](https://restic.net/) + [rclone](https://rclone.org/)
+    details:
+      Tag: Service
+      Use: Backups & sync
+    website: https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage
+  github:
+    title: GitHub
+    description: Code hosting platform for version control and collaboration
+    story: I primarily used this for code hosting and free CI/CD
+    details:
+      Tag: Service
+      Use: Code hosting
+    website: https://github.com
+  discord:
+    title: Discord
+    description: Chat and voice communication platform
+    story: I used this for webhook notifications and daily communication
+    details:
+      Tag: Service
+      Use: Webhook Notifications
+    website: https://discord.com
+  bws:
+    title: Bitwarden Secrets Manager
+    description: Secrets management solution by Bitwarden
+    story: I decided to use this because they had a free tier, rather than self-hosting
+    details:
+      Tag: Service
+      Use: Secrets Manager
+    website: https://bitwarden.com/products/secrets-manager/
+  cloudflare-pages:
+    title: Cloudflare Pages
+    description: Static site hosting with global CDN and DDoS protection
+    story: I hosted static sites here that required fast global delivery and high availability
+    details:
+      Tag: Service
+      Use: Static site hosting
+    website: https://pages.cloudflare.com/
+  grafana:
+    title: Grafana Cloud
+    description: Fully managed cloud observability platform built on the open source projects Grafana, Mimir, Loki, and Tempo
+    story: I used this so that I could access metrics even when the home lab was offline
+    details:
+      Tag: Monitoring
+      Use: Data visualization
+    repo: https://github.com/grafana
+    website: https://grafana.com/products/cloud/
+  opentelemetry:
+    title: OpenTelemetry Collector
+    description: Telemetry data collection agent for metrics, logs, and traces
+    story: I used this to collect and export metrics & logs to Grafana Cloud for monitoring
+    details:
+      Tag: Monitoring
+      Use: Log and metric collector
+    repo: https://github.com/open-telemetry/opentelemetry-collector
+    website: https://opentelemetry.io/docs/collector/
+  gatus:
+    title: Gatus
+    description: Developer-oriented health dashboard
+    story: I used this to monitor the availability of my services and notify me of any issues
+    details:
+      Tag: Monitoring
+      Use: Healthcheck
+    repo: https://github.com/TwiN/gatus
+    website: https://gatus.io/
+  vaultwarden:
+    title: Vaultwarden
+    description: Unofficial Bitwarden compatible server written in Rust
+    story: I used this to store and manage my passwords securely in a self-hosted environment
+    details:
+      Tag: Service
+      Use: Storing passwords
+    repo: https://github.com/dani-garcia/vaultwarden
+  caddy:
+    title: Caddy
+    description: Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS
+    story: I found this to be the simplest reverse proxy available
+    details:
+      Tag: Infrastructure
+      Use: Reverse Proxy
+    repo: https://github.com/caddyserver/caddy
+    website: https://caddyserver.com/
+  k3s:
+    title: K3s
+    description: The certified Kubernetes distribution built for IoT & Edge computing
+    story: I wanted to keep my Kubernetes cluster small and simple
+    details:
+      Tag: Core
+      Use: Automating homelab
+    repo: https://github.com/k3s-io/k3s/
+    website: https://k3s.io/
+  tailscale:
+    title: Tailscale
+    description: Mesh VPN service that streamlines connecting devices and services securely across different networks
+    story: I needed this on my clients because my VPN server used Tailscale
+    details:
+      Tag: Infrastructure
+      Use: VPN Client
+    repo: https://github.com/tailscale/tailscale
+    website: https://tailscale.com/
+  cf-tunnel:
+    title: Cloudflare Tunnel
+    description: Secure way to connect your resources to Cloudflare without a publicly routable IP address
+    story: I used this when I needed to expose simple services to the internet that did not contain sensitive data or require high bandwidth
+    details:
+      Tag: Infrastructure
+      Use: Reverse Proxy
+    website: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/
+  dns:
+    title: CoreDNS
+    description: DNS server/forwarder
+    story: I used this for my custom local DNS resolution needs because Kubernetes used it
+    details:
+      Tag: DNS
+      Use: DNS resolution
+    repo: https://github.com/coredns/coredns
+    website: https://coredns.io/
+  adguard:
+    title: AdGuard Home
+    description: Network-wide ads & trackers blocking DNS server
+    story: I used this to block ads and trackers for all devices on my network, using 1.1.1.1 and my local DNS server as upstream
+    details:
+      Tag: DNS
+      Use: Blocking ads
+    repo: https://github.com/AdguardTeam/AdGuardHome
+    website: https://adguard.com/adguard-home/overview.html
+  dozzle:
+    title: Dozzle
+    description: Realtime log viewer for containers
+    story: I used Dozzle whenever I needed to quickly check the logs of my containers
+    details:
+      Tag: Service
+      Use: Log viewer
+    repo: https://github.com/amir20/dozzle
+    website: https://dozzle.dev/
+  eso:
+    title: External Secrets Operator
+    description: Kubernetes operator that integrates external secret management systems
+    story: I used External Secrets Operator to sync secrets from Bitwarden Secrets Manager to my Kubernetes cluster
+    details:
+      Tag: Service
+      Use: Secret Manager
+    repo: https://github.com/external-secrets/external-secrets
+    website: https://external-secrets.io/
+  cert:
+    title: cert-manager
+    description: X.509 certificate management for Kubernetes and OpenShift
+    story: I used this to automate the management and issuance of TLS certificates in my K3s cluster
+    details:
+      Tag: Service
+      Use: Certificate
+    repo: https://github.com/cert-manager/cert-manager
+    website: https://cert-manager.io/
+  forgejo:
+    title: Forgejo
+    description: Community-driven, non-profit fork of Gitea
+    story: I hosted my package registry using Forgejo because GitHub private packages were pretty expensive for me
+    details:
+      Tag: Service
+      Use: Package registry
+    repo: https://codeberg.org/forgejo/forgejo
+    website: https://forgejo.org/
+  ceph:
+    title: Ceph
+    description: Open-source, distributed storage system
+    story: I switched to Ceph for my S3-compatible storage needs since MinIO stopped maintaining their open-source version
+    details:
+      Tag: Service
+      Use: S3-compatible storage
+    repo: https://github.com/ceph/ceph
+    website: https://ceph.com/
+  keycloak:
+    title: Keycloak
+    description: Open source identity and access management for modern applications and services
+    story: I chose this because it had the biggest community, was a CNCF Incubating project, and Red Hat used it too
+    details:
+      Tag: Service
+      Use: Centralized IAM
+    repo: https://github.com/keycloak/keycloak
+    website: https://keycloak.org/
+  outline:
+    title: Outline
+    description: The fastest knowledge base for growing teams
+    story: I wanted a simple and centralized knowledge base for notes and docs
+    details:
+      Tag: Service
+      Use: Knowledge base
+    repo: https://github.com/outline/outline
+    website: https://getoutline.com/
+  university:
+    title: University
+    description: Project, project, and more projects
+    story: I used this when I wanted to flex 'self-hosting' in my project presentation at university
+    details:
+      Tag: Service
+      Use: Projects
+    repo: https://github.com/hilmoo
+  vps:
+    title: Biznet Gio
+    description: VPS provider based in Indonesia
+    story: I wanted a cheap public IP and decent performance for hosting some services externally
+    details:
+      Type: NEO Lite XS 1.1
+      vCPU: 1 Core
+      RAM: 1 GB
+      Storage: 60 GB
+      Price: IDR 55500/month
+    website: https://www.biznetgio.com/product/neo-lite
+  bare-metal:
+    title: Lenovo ThinkCentre M720Q
+    description: My home lab's bare metal server
+    story: I chose this model after digging through Reddit and various forums because the price fit my budget
+    details:
+      Type: ThinkCentre M720Q
+      CPU: Intel i5 8600T
+      RAM: 32 GB
+      "Storage #1": 240 GB NVME
+      "Storage #2": 250 GB SSD
+    website: https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M720_Tiny/ThinkCentre_M720_Tiny_Spec.pdf
+  vm-1:
+    title: "QEMU/KVM VM #1"
+    description: My K3s controller and some core services
+    details:
+      Type: QEMU/KVM
+      Cores: "3"
+      RAM: 6 GB
+    website: https://pve.proxmox.com/pve-docs/chapter-qm.html
+  vm-2:
+    title: "QEMU/KVM VM #2"
+    description: My K3s worker and some additional services
+    details:
+      Type: QEMU/KVM
+      Cores: "3"
+      RAM: 10 GB
+    website: https://pve.proxmox.com/pve-docs/chapter-qm.html

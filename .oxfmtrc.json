@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "sortImports": {},
+  "ignorePatterns": [
+    "dist",
+    "icons",
+    "public",
+    "pnpm-lock.yaml",
+    "years/year.schema.json",
+    "2025-homelab"
+  ]
+}

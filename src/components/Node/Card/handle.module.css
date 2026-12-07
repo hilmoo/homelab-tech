@@ -1,0 +1,43 @@
+.handler {
+  --icon-size: 0.5rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-origin: center;
+  border: none !important;
+  background: none !important;
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.handlericon {
+  display: block;
+  pointer-events: none;
+  color: var(--text-icon-secondary) !important;
+  font-size: var(--icon-size);
+}
+
+.handle-left {
+  top: 50%;
+  left: -4px;
+  transform: translate(0, -50%);
+}
+
+.handle-right {
+  top: 50%;
+  right: -4px;
+  transform: translate(0, -50%);
+}
+
+.handle-top {
+  top: -4px;
+  left: 50%;
+  transform: translate(-50%, 0);
+}
+
+.handle-bottom {
+  bottom: -4px;
+  left: 50%;
+  transform: translate(-50%, 0);
+}

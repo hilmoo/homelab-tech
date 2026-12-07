@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema0"
+      }
+    },
+    "info": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "story": {
+            "description": "Supports [label](url) links",
+            "type": "string"
+          },
+          "details": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "repo": {
+            "type": "string",
+            "format": "uri"
+          },
+          "website": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "nodes",
+    "info"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Label shown on the node"
+        },
+        "icon": {
+          "type": "string",
+          "description": "File name in icons/ without .svg, or an Iconify name like mdi:cloud"
+        },
+        "iconBackground": {
+          "type": "string"
+        },
+        "color": {
+          "default": "gray",
+          "type": "string",
+          "enum": [
+            "gray",
+            "blue",
+            "red",
+            "amber",
+            "green",
+            "teal",
+            "purple",
+            "pink"
+          ]
+        },
+        "position": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[x, y], relative to the parent group"
+        },
+        "size": {
+          "description": "[width, height]; required for groups",
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "info": {
+          "description": "Key under `info` shown when the node is clicked",
+          "type": "string"
+        },
+        "connects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "type": "string",
+                "description": "Path of the target node, e.g. vps.caddy"
+              },
+              "from": {
+                "type": "string",
+                "enum": [
+                  "top",
+                  "bottom",
+                  "left",
+                  "right"
+                ],
+                "description": "Side of this node the line leaves from"
+              },
+              "into": {
+                "type": "string",
+                "enum": [
+                  "top",
+                  "bottom",
+                  "left",
+                  "right"
+                ],
+                "description": "Side of the target node the line enters"
+              },
+              "color": {
+                "description": "Defaults to this node's color",
+                "type": "string",
+                "enum": [
+                  "gray",
+                  "blue",
+                  "red",
+                  "amber",
+                  "green",
+                  "teal",
+                  "purple",
+                  "pink"
+                ]
+              }
+            },
+            "required": [
+              "to",
+              "from",
+              "into"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "nodes": {
+          "description": "Children; makes this node a group",
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema0"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "icon",
+        "position"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
